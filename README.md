@@ -110,7 +110,7 @@ Both ROS versions use the same YAML files and C++ core.
 If this repository supports your research, please cite our Multi-Mapcher paper:
 
 ```bibtex
-@article{lim2026multimapcher,
+@article{lim2026tiv,
   title   = {{Multi-Mapcher: Loop Closure Detection-Free Heterogeneous LiDAR
              Multi-Session SLAM Leveraging Outlier-Robust Registration for
              Autonomous Vehicles}},
