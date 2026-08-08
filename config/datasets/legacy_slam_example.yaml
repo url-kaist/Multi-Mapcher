@@ -1,22 +1,13 @@
-mode: multi_session
-output_directory: /path/to/results
+mode: single_session
+output_directory: /path/to/results/single_session
 
 sessions:
-  - name: aeva
+  - name: session_00
+    input_type: legacy
     pose_path: /path/to/aeva/poses.txt
     pose_format: xyz_quaternion_wxyz
     timestamp_path: /path/to/aeva/timestamp_poses.txt
     scan_directory: /path/to/aeva/scans
     global_map_path: /path/to/aeva/global_map.pcd
     scan_format: pcd
-    frame_id: map
-
-  - name: ouster
-    pose_path: /path/to/ouster/poses.txt
-    pose_format: tum
-    scan_directory: /path/to/ouster/scans
-    global_map_path: ""
-    scan_format: pcd
-    scan_extension: .pcd
-    scan_index_width: 6
     frame_id: map

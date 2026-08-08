@@ -15,7 +15,8 @@ sessions:
     ground_truth_path: /path/to/converted/helipr/DCC05/poses/gt_global_livox_avia.txt
 
 isae:
-  enabled: true
+  # Enable only after replacing both ground_truth_path values above.
+  enabled: false
   central_session: central
   query_session: query
   timestamp_tolerance: 0.2

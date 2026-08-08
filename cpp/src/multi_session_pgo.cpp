@@ -32,6 +32,11 @@ PointCloudPtr mergeMaps(const std::vector<SessionData>& _sessions, double _voxel
   return PgoUtils::voxelize(merged, _voxel_size);
 }
 
+bool hasIntraSessionLoop(const SessionData& _session) {
+  return std::any_of(_session.graph_edges_.begin(), _session.graph_edges_.end(),
+                     [](const GraphEdge& _edge) { return _edge.loop_edge_; });
+}
+
 std::pair<RegistrationResult, std::string> initialAlignment(const SessionData& _source,
                                                             const SessionData& _target,
                                                             const PgoParameters& _parameters) {
@@ -178,6 +183,12 @@ MultiSessionResult MultiSessionPgo::run(const std::vector<SessionData>& _session
   for (const SessionData& session : _sessions) {
     if (session.frames_.empty()) {
       throw std::invalid_argument("Multi-session PGO requires poses for session: " + session.name_);
+    }
+    if (!hasIntraSessionLoop(session)) {
+      throw std::invalid_argument(
+          "Multi-session PGO requires at least one intra-session loop constraint for session: " +
+          session.name_ +
+          ". Use a verified single-session after/ result or a G2O graph with loop edges");
     }
   }
 

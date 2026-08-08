@@ -33,7 +33,8 @@ sessions:
     pose_time_tolerance_ns: 100000000
 
 isae:
-  enabled: true
+  # Enable only after replacing both ground_truth_path values above.
+  enabled: false
   central_session: central
   query_session: query
   timestamp_tolerance: 0.2

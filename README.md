@@ -37,7 +37,7 @@ sudo apt install software-properties-common
 sudo add-apt-repository -y ppa:borglab/gtsam-release-4.2
 sudo apt update
 sudo apt install git build-essential cmake libeigen3-dev libgtsam-dev \
-  libpcl-dev libyaml-cpp-dev
+  libpcl-dev libtbb-dev libyaml-cpp-dev
 ```
 
 Clone the Multi-Mapcher:
@@ -52,9 +52,11 @@ git clone --recurse-submodules https://github.com/url-kaist/multi-mapcher.git
 <details>
 <summary><strong>ROS 1 Noetic</strong></summary>
 
-Clone the repository into `<catkin_ws>/src/multi-mapcher`, then:
+Place the repository at `<catkin_ws>/src/multi-mapcher`.
+From the catkin workspace root with ROS Noetic sourced:
 
 ```bash
+rosdep install --from-paths src/multi-mapcher --ignore-src -r -y
 catkin_make -DCMAKE_BUILD_TYPE=Release
 source devel/setup.bash
 
@@ -68,9 +70,11 @@ roslaunch multi_mapcher run.launch \
 <details>
 <summary><strong>ROS 2 Humble</strong></summary>
 
-Clone the repository into `<colcon_ws>/src/multi-mapcher`, then:
+Place the repository at `<colcon_ws>/src/multi-mapcher`.
+From the colcon workspace root with ROS Humble sourced:
 
 ```bash
+rosdep install --from-paths src/multi-mapcher --ignore-src -r -y
 colcon build --packages-select multi_mapcher \
   --cmake-args -DCMAKE_BUILD_TYPE=Release
 source install/setup.bash
@@ -102,7 +106,7 @@ Both ROS versions use the same YAML files and C++ core.
 
 > [!WARNING]
 > Multi-session optimization requires the intra-session loop constraints saved in each `after/pose_graph.g2o`.
-> A pose-only trajectory has only an odometry chain and can deform or collapse during optimization.
+> The program rejects a pose-only trajectory because its odometry-only graph can deform or collapse during optimization.
 
 ## Citation
 
@@ -122,6 +126,38 @@ If this repository supports your research, please cite our Multi-Mapcher paper:
   doi     = {10.1109/TIV.2025.3635064}
 }
 ```
+
+<details>
+<summary><strong>Quatro and Quatro++ citations</strong></summary>
+
+```bibtex
+@inproceedings{Lim22icra-Quatro,
+  title     = {A Single Correspondence Is Enough: Robust Global Registration
+               to Avoid Degeneracy in Urban Environments},
+  author    = {Lim, Hyungtae and Yeon, Suyong and Ryu, Soohyun and Lee, Yonghan
+               and Kim, Youngji and Yun, Jaeseong and Jung, Euigon and Lee,
+               Donghwan and Myung, Hyun},
+  booktitle = {Proceedings of the IEEE International Conference on Robotics
+               and Automation (ICRA)},
+  pages     = {8010--8017},
+  year      = {2022}
+}
+
+@article{Lim24ijrr-Quatropp,
+  title   = {{Quatro++: Robust Global Registration Exploiting Ground
+             Segmentation for Loop Closing in LiDAR SLAM}},
+  author  = {Lim, Hyungtae and Kim, Beomsoo and Kim, Daebeom and Lee,
+             Eungchang Mason and Myung, Hyun},
+  journal = {The International Journal of Robotics Research},
+  volume  = {43},
+  number  = {5},
+  pages   = {685--715},
+  year    = {2024},
+  doi     = {10.1177/02783649231207654}
+}
+```
+
+</details>
 
 ## Acknowledgements
 

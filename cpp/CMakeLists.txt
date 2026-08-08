@@ -61,39 +61,6 @@ install(
   DESTINATION ${CMAKE_INSTALL_INCLUDEDIR}
 )
 
-set(MULTI_MAPCHER_CLI_TARGETS
-  multi_mapcher_align_maps
-  multi_mapcher_evaluate_isae
-  multi_mapcher_prepare_session
-  multi_mapcher_single_session
-  multi_mapcher_multi_session
-)
-
-add_executable(multi_mapcher_prepare_session apps/prepare_session.cpp)
-target_link_libraries(multi_mapcher_prepare_session PRIVATE multi_mapcher::core)
-
-add_executable(multi_mapcher_single_session apps/single_session_pgo.cpp)
-target_link_libraries(multi_mapcher_single_session PRIVATE multi_mapcher::core)
-
-add_executable(multi_mapcher_multi_session apps/multi_session_pgo.cpp)
-target_link_libraries(multi_mapcher_multi_session PRIVATE multi_mapcher::core)
-
-add_executable(multi_mapcher_evaluate_isae apps/evaluate_isae.cpp)
-target_link_libraries(multi_mapcher_evaluate_isae PRIVATE multi_mapcher::core)
-
-add_executable(multi_mapcher_align_maps apps/align_maps.cpp)
-target_link_libraries(multi_mapcher_align_maps PRIVATE multi_mapcher::core)
-
-set_target_properties(
-  ${MULTI_MAPCHER_CLI_TARGETS}
-  PROPERTIES RUNTIME_OUTPUT_DIRECTORY "${PROJECT_BINARY_DIR}/bin"
-)
-
-install(
-  TARGETS ${MULTI_MAPCHER_CLI_TARGETS}
-  RUNTIME DESTINATION ${CMAKE_INSTALL_BINDIR}
-)
-
 if(MULTI_MAPCHER_BUILD_TESTS)
   add_executable(session_io_test tests/session_io_test.cpp)
   target_link_libraries(session_io_test PRIVATE multi_mapcher::core)
@@ -101,4 +68,11 @@ if(MULTI_MAPCHER_BUILD_TESTS)
     session_io_test PRIVATE MULTI_MAPCHER_SOURCE_DIR="${PROJECT_SOURCE_DIR}"
   )
   add_test(NAME session_io_test COMMAND session_io_test)
+
+  add_executable(pipeline_handoff_test tests/pipeline_handoff_test.cpp)
+  target_link_libraries(pipeline_handoff_test PRIVATE multi_mapcher::core)
+  target_compile_definitions(
+    pipeline_handoff_test PRIVATE MULTI_MAPCHER_SOURCE_DIR="${PROJECT_SOURCE_DIR}"
+  )
+  add_test(NAME pipeline_handoff_test COMMAND pipeline_handoff_test)
 endif()

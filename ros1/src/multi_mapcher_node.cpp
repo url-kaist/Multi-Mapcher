@@ -64,11 +64,6 @@ void MultiMapcherNode::runMulti(const multi_mapcher::DatasetConfig& _dataset,
     const std::size_t loop_count = graphLoopCount(session);
     ROS_INFO_STREAM("Session " << input.name_ << ": " << session.frames_.size() << " poses, "
                                << loop_count << " graph loop edges");
-    if (loop_count == 0) {
-      ROS_WARN_STREAM("Session '" << input.name_
-                                  << "' has no intra-session loop constraint; multi-session "
-                                     "optimization may deform or collapse its pose graph");
-    }
     sessions.push_back(std::move(session));
   }
   const multi_mapcher::MultiSessionResult result =

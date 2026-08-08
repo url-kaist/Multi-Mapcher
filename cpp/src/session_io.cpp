@@ -172,7 +172,10 @@ std::vector<Frame> loadScanReferences(const std::filesystem::path& _path,
     const std::size_t index = std::stoull(index_text);
     if (index < frames.size()) {
       frames[index].scan_schema_ = schema;
-      frames[index].scan_path_ = path;
+      const std::filesystem::path reference(path);
+      frames[index].scan_path_ = reference.is_relative()
+                                     ? (_path.parent_path() / reference).lexically_normal()
+                                     : reference;
     }
   }
   return frames;
@@ -299,8 +302,14 @@ void SessionIo::save(const SessionData& _session, const std::filesystem::path& _
         throw std::runtime_error("Failed to save scan: " + saved_scan_path.string());
       }
     }
-    const std::filesystem::path reference_path =
-        saved_scan_path.empty() ? frame.scan_path_ : saved_scan_path;
+    std::filesystem::path reference_path;
+    if (!saved_scan_path.empty()) {
+      reference_path = std::filesystem::relative(saved_scan_path, _directory);
+    } else if (!frame.scan_path_.empty()) {
+      reference_path = frame.scan_path_.is_absolute()
+                           ? frame.scan_path_.lexically_normal()
+                           : std::filesystem::absolute(frame.scan_path_).lexically_normal();
+    }
     if (!reference_path.empty()) {
       const std::string schema = saved_scan_path.empty() ? frame.scan_schema_ : "pcd";
       scan_references << frame.index_ << ',' << std::fixed << std::setprecision(9)

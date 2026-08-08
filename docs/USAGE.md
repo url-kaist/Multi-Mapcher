@@ -98,7 +98,7 @@ Before moving on, verify:
 
 > [!WARNING]
 > Do not use a pose-only export for multi-session PGO.
-> Without the single-session loop constraints in `after/pose_graph.g2o`, inter-session optimization can deform or collapse the trajectory.
+> Multi-Mapcher rejects sessions without a loop edge in `after/pose_graph.g2o` because an odometry-only graph can deform or collapse during optimization.
 
 ## 3. Run multi-session PGO
 

@@ -68,12 +68,6 @@ void MultiMapcherNode::runMulti(const multi_mapcher::DatasetConfig& _dataset,
     const std::size_t loop_count = graphLoopCount(session);
     RCLCPP_INFO(get_logger(), "Session %s: %zu poses, %zu graph loop edges", input.name_.c_str(),
                 session.frames_.size(), loop_count);
-    if (loop_count == 0) {
-      RCLCPP_WARN(get_logger(),
-                  "Session '%s' has no intra-session loop constraint; multi-session "
-                  "optimization may deform or collapse its pose graph",
-                  input.name_.c_str());
-    }
     sessions.push_back(std::move(session));
   }
 
