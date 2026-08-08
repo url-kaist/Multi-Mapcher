@@ -9,12 +9,9 @@
 </div>
 
 <p align="center">
-  <a href="docs/assets/multi-mapcher-demo.mp4">
-    <img src="docs/assets/multi-mapcher-demo.jpg"
-         alt="Multi-Mapcher heterogeneous LiDAR multi-session mapping demo"
-         width="80%">
-  </a>
-  <br>
+  <img src="docs/assets/multi-mapcher-demo.gif"
+       alt="Multi-Mapcher heterogeneous LiDAR multi-session mapping demo"
+       width="80%">
 </p>
 
 ## Build and usage
