@@ -49,8 +49,8 @@ multi_mapcher::SessionData makeSession(const std::string& _name,
   multi_mapcher::GraphEdge loop;
   loop.source_index_ = session.frames_.size() - 1;
   loop.target_index_ = 0;
-  loop.transform_ = session.frames_.back().pose_.transform_.inverse() *
-                    session.frames_.front().pose_.transform_;
+  loop.transform_ =
+      session.frames_.back().pose_.transform_.inverse() * session.frames_.front().pose_.transform_;
   loop.loop_edge_ = true;
   session.graph_edges_.push_back(loop);
   return session;

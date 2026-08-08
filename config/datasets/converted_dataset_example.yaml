@@ -6,7 +6,7 @@ output_directory: /path/to/experiment/single_session
 sessions:
   - name: session_00
     input_type: converted_dataset
-    # Output from kimdaebeom/dataloader, containing manifest.yaml and timeline.csv.
+    # Output from AutoDataloader v0.1.1+, containing manifest.yaml and timeline.csv.
     converted_dataset_path: /path/to/converted/helipr/DCC05
     sensor: ouster
     # This must be an estimated SLAM trajectory, not ground truth.

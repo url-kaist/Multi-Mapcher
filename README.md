@@ -91,7 +91,7 @@ Both ROS versions use the same YAML files and C++ core.
 <details>
 <summary><strong>Workflow and guides</strong></summary>
 
-1. Convert MulRan or HeLiPR and provide an estimated SLAM trajectory for every LiDAR session.
+1. Install [AutoDataloader](https://github.com/kimdaebeom/dataloader) with `python3 -m pip install autodataloader`, convert MulRan or HeLiPR, and provide an estimated SLAM trajectory for every LiDAR session.
 2. Run `single_session` and inspect each generated `after/` result.
 3. Use those verified `after/` directories as the `multi_session` inputs.
 4. Enable iSAE in the multi-session YAML when ground truth is available.

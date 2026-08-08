@@ -18,14 +18,13 @@ Ground truth is optional and is read only for iSAE; never use it as `pose_path`.
 
 ### MulRan and HeLiPR
 
-The companion [dataloader](https://github.com/kimdaebeom/dataloader) converts the raw datasets to Multi-Mapcher's manifest format:
+The companion [AutoDataloader](https://github.com/kimdaebeom/dataloader) v0.1.1 or newer converts the raw datasets to Multi-Mapcher's manifest format without ROS:
 
 ```bash
-pip install \
-  "git+https://github.com/kimdaebeom/dataloader.git"
+python3 -m pip install autodataloader
 ```
 
-Do not install the unrelated PyPI project also named `dataloader`.
+The PyPI distribution is named `autodataloader`; the installed commands retain the `dataloader-` prefix.
 
 ```bash
 # HeLiPR
@@ -55,7 +54,7 @@ timestamp tx ty tz qx qy qz qw
 
 Timestamps may be seconds or integer nanoseconds.
 Configure the session with `input_type: legacy`; see [`legacy_slam_example.yaml`](../config/datasets/legacy_slam_example.yaml).
-Reusable dataset and sensor conversion belongs in the companion dataloader.
+Reusable dataset and sensor conversion belongs in the companion AutoDataloader package.
 
 ## 2. Run single-session PGO
 
@@ -166,7 +165,7 @@ Also inspect `merged_after.pcd`; iSAE alone cannot identify every locally implau
 
 | `input_type` | Intended use |
 |---|---|
-| `converted_dataset` | Single-session input from the companion dataloader |
+| `converted_dataset` | Single-session input from companion AutoDataloader v0.1.1+ |
 | `result` | Verified `after/` output passed to multi-session PGO |
 | `legacy` | Custom scans, poses, and optional G2O graph |
 
