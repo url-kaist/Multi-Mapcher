@@ -1,0 +1,47 @@
+mode: multi_session
+output_directory: /path/to/results/multi_session
+
+sessions:
+  - name: central
+    input_type: converted_dataset
+    converted_dataset_path: /path/to/converted_dataset/sequence
+    sensor: central_sensor
+    pose_path: /path/to/central/single_session_poses.txt
+    pose_format: tum
+    # Strongly recommended for direct multi-session input. Load both odometry
+    # and intra-session loop edges from the existing SLAM graph.
+    g2o_path: /path/to/central/pose_graph.g2o
+    load_g2o_loop_edges: true
+    global_map_path: /path/to/central/global_map.pcd
+    ground_truth_path: /path/to/central_gt.txt
+    frame_stride: 1
+    maximum_frames: 0
+    pose_time_tolerance_ns: 100000000
+
+  - name: query
+    input_type: converted_dataset
+    converted_dataset_path: /path/to/converted_dataset/sequence
+    sensor: query_sensor
+    pose_path: /path/to/query/single_session_poses.txt
+    pose_format: tum
+    g2o_path: /path/to/query/pose_graph.g2o
+    load_g2o_loop_edges: true
+    global_map_path: /path/to/query/global_map.pcd
+    ground_truth_path: /path/to/query_gt.txt
+    frame_stride: 1
+    maximum_frames: 0
+    pose_time_tolerance_ns: 100000000
+
+isae:
+  enabled: true
+  central_session: central
+  query_session: query
+  timestamp_tolerance: 0.2
+
+  # Optional row-major query-GT-world to central-GT-world transform.
+  # Omit it when both GT trajectories use the same world frame.
+  # gt_world_transform_query_to_central:
+  #   [1.0, 0.0, 0.0, 0.0,
+  #    0.0, 1.0, 0.0, 0.0,
+  #    0.0, 0.0, 1.0, 0.0,
+  #    0.0, 0.0, 0.0, 1.0]

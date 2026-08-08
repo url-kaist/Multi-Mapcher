@@ -1,0 +1,83 @@
+# Optional sparse submap-to-submap (Sub2Sub) preset.
+# Expect higher runtime and memory use than S2Sub.
+
+# Sub2Sub builds large history clouds per worker. Valid: 0 or >= 1.
+# Recommended: 2-8; default: 4. Increase only after checking peak RSS.
+number_of_threads: 4
+
+# Output-map controls. Recommended map stride: 2-5; default: 5.
+map_frame_stride: 5
+# Valid: > 0. Recommended: 0.3-0.8 m; default: 0.5 m.
+map_voxel_size: 0.5
+
+registration:
+  # Valid: > 0. Recommended: 0.3-0.5 m; default: 0.4 m.
+  voxel_size: 0.4
+  # Valid: none, icp, gicp. Default: gicp.
+  refinement_method: gicp
+  # Recommended for cross-LiDAR registration: true.
+  use_quatro: true
+  # Valid: >= 1. Default: 5000.
+  maximum_correspondences: 5000
+
+  # KISS neighborhood gains. Valid: > 0. Tune these four values together.
+  normal_radius_gain: 3.5
+  fpfh_radius_gain: 5.0
+  robin_noise_bound_gain: 0.75
+  solver_noise_bound_gain: 0.75
+
+  # Whole-map initial-refinement distance [m]. Valid: > 0. Default: 100.
+  max_correspondence_distance: 100.0
+  # Valid: >= 1. Recommended: 50-100; default: 50.
+  maximum_iterations: 50
+  # Valid: >= 0. Zero selects the backend default. Preset value: 4.0 m.
+  fitness_score_distance: 4.0
+
+loop_closure:
+  # Intra-session settings. Valid radius: > 0; time separation: >= 0.
+  search_radius: 30.0
+  minimum_time_separation: 60.0
+
+  # Sparse inter-session source-pose spacing [m]. Valid: > 0.
+  # Default: 30. Smaller values increase candidates, runtime, and memory use.
+  pose_voxel_size: 30.0
+
+  # Accepted when fitness <= threshold. Valid: >= 0. Lower is stricter.
+  intra_session_acceptance_score: 0.5
+  # Default: 0.4. Recheck loop count and alignment quality if changed.
+  inter_session_acceptance_score: 0.4
+
+  # Single-session-only history settings.
+  history_cloud_size: 25
+  history_cloud_stride: 5
+
+  # Symmetric Sub2Sub history extents in frames. Valid: >= 0; defaults: 20/20.
+  # Recommended adjustment range: 10-20. Smaller values reduce cost and context.
+  inter_session_source_history_size: 20
+  inter_session_history_size: 20
+  # Valid: >= 1. Default: 1. Raising to 2-5 reduces scan loading but changes the submap.
+  inter_session_history_stride: 1
+
+  # Required for Sub2Sub: KISS-Matcher followed by the configured refinement.
+  inter_session_registration_method: kiss_matcher
+
+single_session:
+  # Valid: > 0. Default: 0.4 m.
+  submap_voxel_size: 0.4
+  # Valid: > 0. Default: 1e-8.
+  odometry_variance: 1.0e-8
+
+multi_session:
+  # Strict mode: no synchronized-trajectory or GT fallback.
+  initial_alignment_method: kiss_matcher
+  # Valid: > 0. Recommended: 1.0-3.0 m; default: 2.0 m.
+  initial_alignment_voxel_size: 2.0
+  # Valid: > 0. Default: 0.4 m.
+  submap_voxel_size: 0.4
+  # Valid: > 0. Default: 1e-6.
+  odometry_variance: 1.0e-6
+  # Valid: > 0. Default: 10 m.
+  search_radius: 10.0
+  # Candidate refinement/fitness distances [m]. Valid: > 0 and >= 0; default: 2.0.
+  max_correspondence_distance: 2.0
+  fitness_score_distance: 2.0

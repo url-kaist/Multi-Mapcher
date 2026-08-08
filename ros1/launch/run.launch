@@ -1,0 +1,12 @@
+<launch>
+  <arg name="dataset_yaml" />
+  <arg name="parameters_yaml" default="$(find multi_mapcher)/config/parameters/s2sub.yaml" />
+
+  <node pkg="multi_mapcher"
+        type="multi_mapcher_ros1_node"
+        name="multi_mapcher"
+        output="screen">
+    <param name="dataset_yaml" value="$(arg dataset_yaml)" />
+    <param name="parameters_yaml" value="$(arg parameters_yaml)" />
+  </node>
+</launch>

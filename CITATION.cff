@@ -1,0 +1,89 @@
+cff-version: 1.2.0
+message: >-
+  If you use Multi-Mapcher in academic work, please cite the Multi-Mapcher,
+  Quatro, and Quatro++ papers listed in this file.
+title: Multi-Mapcher
+type: software
+version: 0.1.0
+license: GPL-3.0-only
+repository-code: https://github.com/url-kaist/multi-mapcher
+url: https://github.com/url-kaist/multi-mapcher
+authors:
+  - family-names: Lim
+    given-names: Hyungtae
+  - family-names: Kim
+    given-names: Daebeom
+  - family-names: Myung
+    given-names: Hyun
+preferred-citation:
+  type: article
+  title: >-
+    Multi-Mapcher: Loop Closure Detection-Free Heterogeneous LiDAR
+    Multi-Session SLAM Leveraging Outlier-Robust Registration for Autonomous
+    Vehicles
+  authors:
+    - family-names: Lim
+      given-names: Hyungtae
+    - family-names: Kim
+      given-names: Daebeom
+    - family-names: Myung
+      given-names: Hyun
+  journal: IEEE Transactions on Intelligent Vehicles
+  volume: "11"
+  issue: "2"
+  start: "338"
+  end: "351"
+  year: 2026
+  doi: 10.1109/TIV.2025.3635064
+references:
+  - type: conference-paper
+    title: >-
+      A Single Correspondence Is Enough: Robust Global Registration to Avoid
+      Degeneracy in Urban Environments
+    authors:
+      - family-names: Lim
+        given-names: Hyungtae
+      - family-names: Yeon
+        given-names: Suyong
+      - family-names: Ryu
+        given-names: Soohyun
+      - family-names: Lee
+        given-names: Yonghan
+      - family-names: Kim
+        given-names: Youngji
+      - family-names: Yun
+        given-names: Jaeseong
+      - family-names: Jung
+        given-names: Euigon
+      - family-names: Lee
+        given-names: Donghwan
+      - family-names: Myung
+        given-names: Hyun
+    collection-title: >-
+      Proceedings of the IEEE International Conference on Robotics and
+      Automation (ICRA)
+    start: "8010"
+    end: "8017"
+    year: 2022
+  - type: article
+    title: >-
+      Quatro++: Robust Global Registration Exploiting Ground Segmentation for
+      Loop Closing in LiDAR SLAM
+    authors:
+      - family-names: Lim
+        given-names: Hyungtae
+      - family-names: Kim
+        given-names: Beomsoo
+      - family-names: Kim
+        given-names: Daebeom
+      - family-names: Lee
+        given-names: Eungchang Mason
+      - family-names: Myung
+        given-names: Hyun
+    journal: The International Journal of Robotics Research
+    volume: "43"
+    issue: "5"
+    start: "685"
+    end: "715"
+    year: 2024
+    doi: 10.1177/02783649231207654

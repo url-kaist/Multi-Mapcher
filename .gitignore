@@ -1,0 +1,30 @@
+# Build outputs
+build*/
+devel/
+install/
+log/
+logs/
+.catkin_tools/
+
+# Generated results and datasets
+results/
+data/
+*.local.yaml
+*.pcd
+*.bin
+*.bag
+*.db3
+
+# Editors and operating systems
+.idea/
+.vscode/
+*.swp
+*~
+.DS_Store
+
+# CMake
+CMakeCache.txt
+CMakeFiles/
+cmake_install.cmake
+compile_commands.json
+Makefile

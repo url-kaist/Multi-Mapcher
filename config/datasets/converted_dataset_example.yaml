@@ -1,0 +1,20 @@
+mode: single_session
+# One command can process one or more session blocks. Results are written to
+# <output_directory>/<session-name>/{before,after}.
+output_directory: /path/to/experiment/single_session
+
+sessions:
+  - name: session_00
+    input_type: converted_dataset
+    # Output from kimdaebeom/dataloader, containing manifest.yaml and timeline.csv.
+    converted_dataset_path: /path/to/converted/helipr/DCC05
+    sensor: ouster
+    # This must be an estimated SLAM trajectory, not ground truth.
+    pose_path: /path/to/slam/poses.txt
+    pose_format: tum
+    # Optional. Leave empty to rebuild it from scans and poses.
+    global_map_path: ""
+    frame_stride: 1
+    maximum_frames: 0
+    pose_time_tolerance_ns: 100000000
+    frame_id: map

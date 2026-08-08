@@ -1,0 +1,29 @@
+mode: multi_session
+# Recommended hand-off from Multi-Mapcher single-session PGO.
+output_directory: /path/to/experiment/multi_session
+
+sessions:
+  - name: central
+    input_type: result
+    # Always use after/, which contains the optimized poses and loop graph.
+    result_directory: /path/to/experiment/single_session/central/after
+    ground_truth_path: /path/to/converted/helipr/DCC05/poses/gt_global_ouster.txt
+
+  - name: query
+    input_type: result
+    result_directory: /path/to/experiment/single_session/query/after
+    ground_truth_path: /path/to/converted/helipr/DCC05/poses/gt_global_livox_avia.txt
+
+isae:
+  enabled: true
+  central_session: central
+  query_session: query
+  timestamp_tolerance: 0.2
+
+  # Omit this matrix only when both GT trajectories are already expressed in
+  # the same world frame. Direction: query GT world -> central GT world.
+  # gt_world_transform_query_to_central:
+  #   [1.0, 0.0, 0.0, 0.0,
+  #    0.0, 1.0, 0.0, 0.0,
+  #    0.0, 0.0, 1.0, 0.0,
+  #    0.0, 0.0, 0.0, 1.0]

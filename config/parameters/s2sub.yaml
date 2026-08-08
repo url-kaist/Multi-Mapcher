@@ -1,0 +1,102 @@
+# Default scan-to-submap (S2Sub) preset.
+# Start with these values and adjust one parameter group at a time.
+
+# Registration workers. Valid: 0 (hardware concurrency) or >= 1.
+# Recommended: 4-24 for S2Sub; default: 24.
+number_of_threads: 24
+
+# Output-map sampling only; it does not remove poses or loop candidates.
+# Recommended: 1 for dense maps, 2-5 for lower map-building time and memory.
+map_frame_stride: 5
+
+# Final output-map voxel size [m]. Valid: > 0. Recommended: 0.3-0.8; default: 0.5.
+map_voxel_size: 0.5
+
+registration:
+  # Feature-registration voxel size [m]. Valid: > 0. Recommended: 0.3-0.5; default: 0.4.
+  voxel_size: 0.4
+
+  # Refinement after KISS-Matcher. Valid: none, icp, gicp. Default: gicp.
+  refinement_method: gicp
+
+  # Enable KISS-Matcher's quasi-SE(3) robust solver. Default: true.
+  use_quatro: true
+
+  # KISS feature-correspondence cap. Valid: >= 1. Default: 5000.
+  maximum_correspondences: 5000
+
+  # KISS neighborhood gains. Valid: > 0. Tune these values together.
+  normal_radius_gain: 3.0
+  fpfh_radius_gain: 5.0
+  robin_noise_bound_gain: 1.0
+  solver_noise_bound_gain: 0.75
+
+  # Initial-map refinement correspondence distance [m]. Valid: > 0.
+  # Default: 100. Reduce only when the initial map displacement is already bounded.
+  max_correspondence_distance: 100.0
+
+  # ICP/GICP iterations. Valid: >= 1. Recommended: 50-100; default: 100.
+  maximum_iterations: 100
+
+  # Distance cap used when reporting registration fitness [m]. Valid: >= 0.
+  # Zero means the backend default. Preset value: 4.0.
+  fitness_score_distance: 4.0
+
+loop_closure:
+  # Intra-session candidate search radius [m]. Valid: > 0. Default: 30.
+  search_radius: 30.0
+
+  # Minimum intra-session temporal separation [s]. Valid: >= 0. Default: 60.
+  minimum_time_separation: 60.0
+
+  # Distance between sampled inter-session source poses [m]. Valid: > 0.
+  # Default: 3. Larger values reduce runtime but create fewer constraints.
+  pose_voxel_size: 3.0
+
+  # Accepted when fitness <= threshold. Valid: >= 0. Lower is stricter.
+  # Defaults: 0.5 intra-session and 0.2 inter-session.
+  intra_session_acceptance_score: 0.5
+  inter_session_acceptance_score: 0.2
+
+  # Single-session asymmetric history settings. Valid size: >= 0, stride: >= 1.
+  # Defaults: 25 and 5; changing these affects single-session PGO only.
+  history_cloud_size: 25
+  history_cloud_stride: 5
+
+  # S2Sub uses one source scan and a target history submap.
+  # Valid extents: >= 0. Recommended target extent: 10-20; default: 15.
+  inter_session_source_history_size: 0
+  inter_session_history_size: 15
+  inter_session_history_stride: 1
+
+  # S2Sub candidate refinement starts from the aligned poses. Valid: gicp, kiss_matcher.
+  # Required for this preset: gicp.
+  inter_session_registration_method: gicp
+
+single_session:
+  # Single-session history-submap voxel size [m]. Valid: > 0. Default: 0.4.
+  submap_voxel_size: 0.4
+
+  # Per-axis odometry factor variance. Valid: > 0. Default: 1e-8.
+  odometry_variance: 1.0e-8
+
+multi_session:
+  # KISS failure is fatal; there is no trajectory fallback.
+  initial_alignment_method: kiss_matcher
+
+  # Whole-map KISS voxel size [m]. Valid: > 0. Recommended: 1.0-3.0; default: 2.0.
+  initial_alignment_voxel_size: 2.0
+
+  # Inter-session target/source submap voxel size [m]. Valid: > 0. Default: 0.3.
+  submap_voxel_size: 0.3
+
+  # Per-axis odometry and anchor-graph variance. Valid: > 0. Default: 1e-6.
+  odometry_variance: 1.0e-6
+
+  # Inter-session nearest-pose search radius [m]. Valid: > 0. Default: 10.
+  search_radius: 10.0
+
+  # Candidate GICP correspondence and score distances [m]. Valid: > 0 and >= 0.
+  # Defaults: 2.0 for both.
+  max_correspondence_distance: 2.0
+  fitness_score_distance: 2.0
