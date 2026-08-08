@@ -100,7 +100,7 @@ Both ROS versions use the same YAML files and C++ core.
 - [`sub2sub.yaml`](config/parameters/sub2sub.yaml) is an optional, slower preset that uses larger source and target submaps.
 - Default values and adjustment ranges are documented directly in both YAML files.
 - See the [usage guide](docs/USAGE.md) for MulRan/HeLiPR conversion, dataset YAML, single-to-multi execution, outputs, and iSAE.
-- Container commands are in [Docker](docs/DOCKER.md).
+- Use `docker/ros1/run_docker.sh` or `docker/ros2/run_docker.sh` for container execution; see [Docker](docs/DOCKER.md).
 
 </details>
 

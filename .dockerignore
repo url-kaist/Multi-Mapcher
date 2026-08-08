@@ -2,6 +2,7 @@
 .github
 .idea
 .vscode
+docs/assets
 
 build*
 devel
